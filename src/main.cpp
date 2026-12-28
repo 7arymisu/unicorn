@@ -97,6 +97,8 @@ const int ARM_STALL_GRACE_MS     = 300;
 const int ARM_STALL_VELOCITY_PCT = 3;
 
 // Driving
+const int    AUTON_DRIVE_PCT     = 50;  // teleop goes up to 100
+const int    AUTON_TURN_PCT      = 40;
 const int    DRIVE_DEADBAND      = 5;
 const double AUTON_DRIVE_IN      = 42.0;
 const double AUTON_FIRST_LEG_IN  = 55.0;
@@ -273,8 +275,8 @@ void chooseAuton() {
 void configureMotors() {
 	motorArm.setStopping(hold);
 	motorArm.setPosition(0, degrees);
-	Drivetrain.setDriveVelocity(75, percent);
-	Drivetrain.setTurnVelocity(75, percent);
+	Drivetrain.setDriveVelocity(AUTON_DRIVE_PCT, percent);
+	Drivetrain.setTurnVelocity(AUTON_TURN_PCT, percent);
 }
 
 void preAutonomous() {
