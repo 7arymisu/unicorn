@@ -5,8 +5,8 @@
 
 #include "vex.h"
 #include "robot-config.h"
-#include "arm.h"
-#include "functions.h"
+#include "subsystems/arm.h"
+#include "subsystems/drive.h"
 #include "autons.h"
 #include "auton-selector.h"
 

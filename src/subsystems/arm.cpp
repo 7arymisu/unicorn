@@ -1,5 +1,5 @@
 #include <math.h>
-#include "arm.h"
+#include "subsystems/arm.h"
 #include "robot-config.h"
 
 using namespace vex;
