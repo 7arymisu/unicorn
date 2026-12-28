@@ -217,7 +217,12 @@ void autonomous() {
 }
 
 // ---------- Screen and auton selector ----------
-void showSelection() {
+void printArmPosition() {
+	Brain.Screen.setCursor(1, 1);
+	Brain.Screen.print("Arm: %.0f      ", motorArm.position(degrees));
+}
+
+void printSelectedAuton() {
 	Brain.Screen.setCursor(2, 1);
 	Brain.Screen.print("Auton: %s      ", autonNames[selectedAuton]);
 
@@ -227,15 +232,41 @@ void showSelection() {
 	Controller1.Screen.print("Auton: %s", autonNames[selectedAuton]);
 }
 
-void printArmPosition() {
-	Brain.Screen.setCursor(1, 1);
-	Brain.Screen.print("Arm: %.0f      ", motorArm.position(degrees));
-}
+// Left/Right to choose, hold X to lock it in
+void chooseAuton() {
+	bool wasLeft = false;
+	bool wasRight = false;
+	printSelectedAuton();
 
-// step is +1 for next, -1 for previous
-void changeAuton(int step) {
-	selectedAuton = (selectedAuton + step + NUM_AUTONS) % NUM_AUTONS;
-	showSelection();
+	while (true) {
+		bool left  = Controller1.ButtonLeft.pressing();
+		bool right = Controller1.ButtonRight.pressing();
+
+		// only react to new presses, so holding a button moves one step
+		if (left && !wasLeft) {
+			selectedAuton = (selectedAuton - 1 + NUM_AUTONS) % NUM_AUTONS;
+			printSelectedAuton();
+		}
+		if (right && !wasRight) {
+			selectedAuton = (selectedAuton + 1) % NUM_AUTONS;
+			printSelectedAuton();
+		}
+		wasLeft = left;
+		wasRight = right;
+
+		if (Controller1.ButtonX.pressing()) {
+			wait(600, msec);
+			if (Controller1.ButtonX.pressing()) {
+				Controller1.rumble("..");
+				Controller1.Screen.setCursor(2, 1);
+				Controller1.Screen.print("Locked in");
+				break;
+			}
+		}
+
+		printArmPosition();
+		wait(20, msec);
+	}
 }
 
 // ---------- Setup ----------
@@ -250,9 +281,7 @@ void preAutonomous() {
 	Brain.Screen.clearScreen();
 	Brain.Screen.print("pre auton code");
 	wait(1, seconds);
-
 	Brain.Screen.clearScreen();
-	showSelection();
 }
 
 int main() {
@@ -266,22 +295,10 @@ int main() {
 	Competition.drivercontrol(userControl);
 
 	preAutonomous();
+	chooseAuton();
 
-	bool wasLeft = false;
-	bool wasRight = false;
-
+	// Prevent main from exiting
 	while (true) {
-		if (!Competition.isEnabled()) {
-			bool left  = Controller1.ButtonLeft.pressing();
-			bool right = Controller1.ButtonRight.pressing();
-
-			if (right && !wasRight) changeAuton(1);
-			else if (left && !wasLeft) changeAuton(-1);
-
-			wasLeft = left;
-			wasRight = right;
-		}
-
 		printArmPosition();
 		wait(20, msec);
 	}
