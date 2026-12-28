@@ -32,7 +32,7 @@ void chooseAuton() {
 		bool left  = Controller1.ButtonLeft.pressing();
 		bool right = Controller1.ButtonRight.pressing();
 
-		// only react to new presses
+		// Only react to new presses
 		if (left && !wasLeft) {
 			selectedAuton = (selectedAuton - 1 + NUM_AUTONS) % NUM_AUTONS;
 			printSelectedAuton();

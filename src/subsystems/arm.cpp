@@ -14,7 +14,7 @@ static bool armStalled(timer &t) {
 		fabs(motorArm.velocity(percent)) < ARM_STALL_VELOCITY_PCT;
 }
 
-// Moves the arm to a target angle, giving up on a stall or timeout
+// Moves the arm to a target angle
 void armToAngle(double target, int speed) {
 	timer t;
 	bool goingUp = motorArm.position(degrees) < target;

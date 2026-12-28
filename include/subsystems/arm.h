@@ -1,6 +1,6 @@
 #pragma once
 
-// Arm positions (degrees)
+// Arm positions
 const double ARM_BOTTOM = 0;
 const double ARM_PICKUP = 135;
 const double ARM_TOP    = 550;

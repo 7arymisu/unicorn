@@ -40,7 +40,7 @@ void usercontrol() {
 }
 
 int main() {
-	// Set up motors before any match callback can run
+	// Set up motors
 	vexcodeInit();
 
 	Competition.autonomous(autonomous);

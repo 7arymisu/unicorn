@@ -12,7 +12,7 @@ static int clampPct(int v) {
 	return v;
 }
 
-// Teleop arcade drive
+// Arcade drive
 void updateDrive() {
 	int fwd   = Controller1.Axis3.position();
 	int turn  = Controller1.Axis1.position();

@@ -13,14 +13,14 @@ static void drive(directionType dir, double distance) {
 	Drivetrain.driveFor(dir, distance, inches);
 }
 
-// Lower the arm onto the peg, then back away
+// Scoring routine
 static void placeAndBackOut() {
 	armToAngle(ARM_BOTTOM);
 	wait(1, seconds);
 	drive(reverse, AUTON_BACKOUT_IN);
 }
 
-// Red 1 and Blue 1: straight to the peg
+// Straight to the peg
 void autonStraight() {
 	armToAngle(ARM_TOP);
 	wait(1, seconds);
@@ -29,7 +29,7 @@ void autonStraight() {
 	placeAndBackOut();
 }
 
-// Red 2 and Blue 2: drive, turn, drive to the peg
+// Drive, turn, drive to the peg
 void autonWithTurn(turnType direction) {
 	armToAngle(ARM_TOP);
 	wait(1, seconds);
