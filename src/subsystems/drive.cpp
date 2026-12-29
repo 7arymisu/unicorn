@@ -5,6 +5,8 @@
 using namespace vex;
 
 static const int DRIVE_DEADBAND = 5;
+static const int ACCEL_STEP     = 8;
+static const int DECEL_STEP     = 12;
 
 static int clampPct(int v) {
 	if (v > 100) return 100;
@@ -12,18 +14,38 @@ static int clampPct(int v) {
 	return v;
 }
 
+static int slew(int current, int target) {
+	bool speedingUp = abs(target) > abs(current) && current * target >= 0;
+	int step = speedingUp ? ACCEL_STEP : DECEL_STEP;
+
+	if (target > current + step) return current + step;
+	if (target < current - step) return current - step;
+	return target;
+}
+
+static void setSide(motor &side, int speed) {
+	if (speed == 0) side.stop();
+	else            side.spin(forward, speed, percent);
+}
+
 // Arcade drive
 void updateDrive() {
+	static int leftOut = 0;
+	static int rightOut = 0;
+
 	int fwd   = Controller1.Axis3.position();
 	int turn  = Controller1.Axis1.position();
 	int left  = clampPct(fwd + turn);
 	int right = clampPct(fwd - turn);
 
 	if (abs(left) < DRIVE_DEADBAND && abs(right) < DRIVE_DEADBAND) {
-		LeftDriveSmart.stop();
-		RightDriveSmart.stop();
-	} else {
-		LeftDriveSmart.spin(forward, left, percent);
-		RightDriveSmart.spin(forward, right, percent);
+		left = 0;
+		right = 0;
 	}
+
+	leftOut  = slew(leftOut, left);
+	rightOut = slew(rightOut, right);
+
+	setSide(LeftDriveSmart, leftOut);
+	setSide(RightDriveSmart, rightOut);
 }
