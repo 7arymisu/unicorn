@@ -17,8 +17,8 @@ void updateArm() {
 	else if (wasManual)   motorArm.stop();
 	else if (Controller1.ButtonA.pressing())    armToAngle(ARM_PICKUP, ARM_FAST_PCT);
 	else if (Controller1.ButtonB.pressing())    armToAngle(ARM_BACK, ARM_FAST_PCT);
-	else if (Controller1.ButtonUp.pressing())   armToAngle(ARM_TOP);
-	else if (Controller1.ButtonDown.pressing()) armToAngle(ARM_BOTTOM);
+	else if (Controller1.ButtonUp.pressing())   armToAngle(ARM_TOP, ARM_FAST_PCT);
+	else if (Controller1.ButtonDown.pressing()) armToAngle(ARM_BOTTOM, ARM_FAST_PCT);
 
 	wasManual = l1 || l2;
 }
