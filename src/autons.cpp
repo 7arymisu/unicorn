@@ -14,7 +14,7 @@ static const int    BACKOUT_PCT       = 15;
 static const double WIGGLE_DEG        = 40;
 static const int    WIGGLE_PCT        = 40;
 static const int    WIGGLE_PERIOD_MS  = 200;
-static const int    BACKOUT_TIMEOUT_MS = 4000;
+static const int    BACKOUT_TIMEOUT_MS = 1500;
 
 static void drive(directionType dir, double distance) {
 	Drivetrain.driveFor(dir, distance, inches);
@@ -43,28 +43,28 @@ static void wiggleFree() {
 // Score routine
 static void placeAndBackOut() {
 	armToAngle(ARM_BOTTOM);
-	wait(1, seconds);
+	wait(500, msec);
 	wiggleFree();
 }
 
 // Straight to the peg
 void autonStraight() {
 	armToAngle(ARM_TOP);
-	wait(1, seconds);
+	wait(250, msec);
 	drive(forward, AUTON_DRIVE_IN);
-	wait(2, seconds);
+	wait(500, msec);
 	placeAndBackOut();
 }
 
 // Drive, turn, drive to the peg
 void autonWithTurn(turnType direction) {
 	armToAngle(ARM_TOP);
-	wait(1, seconds);
+	wait(250, msec);
 	drive(forward, AUTON_FIRST_LEG_IN);
-	wait(1, seconds);
+	wait(500, msec);
 	Drivetrain.turnFor(direction, 90, degrees);
-	wait(1, seconds);
+	wait(500, msec);
 	drive(forward, AUTON_SECOND_LEG_IN);
-	wait(1, seconds);
+	wait(500, msec);
 	placeAndBackOut();
 }
