@@ -43,11 +43,13 @@ static void wiggleFree() {
 static void score() {
     armToAngle(ARM_BOTTOM);
 
-	timer t;
-    if (t.time(msec) > ARM_TIMEOUT_MS) {
-            motorArm.stop();
-            return;
-        }
+	while(!motorArm.isDone()) {
+		if (isStalling()) {
+			motorArm.stop();
+			return;
+		}
+		wait(10, msec);
+	}
 
     wiggleFree();
 }
