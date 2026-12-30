@@ -15,6 +15,11 @@ static void resetArmTimer() {
 	isRunning = true;
 }
 
+static void stopArm() {
+    motorArm.stop();
+    isRunning = false;
+}
+
 bool isStalling() {
     bool stuck = armTimer.time(msec) > ARM_STALL_GRACE_MS &&
         fabs(motorArm.velocity(percent)) < ARM_STALL_VELOCITY;
