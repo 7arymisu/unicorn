@@ -40,7 +40,7 @@ static void wiggleFree() {
 // Score routine
 static void score() {
 	armToAngle(ARM_BOTTOM);
-	wait(500, msec);
+	wait(800, msec);
 	wiggleFree();
 }
 
