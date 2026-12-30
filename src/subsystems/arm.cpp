@@ -8,6 +8,12 @@ static const int ARM_STALL_GRACE_MS     = 500;
 static const int ARM_STALL_VELOCITY     = 3;
 
 static timer armTimer;
+static bool isRunning = false;
+
+static void resetArmTimer() {
+	armTimer.clear();
+	isRunning = true;
+}
 
 bool isStalling() {
     bool stuck = armTimer.time(msec) > ARM_STALL_GRACE_MS &&
