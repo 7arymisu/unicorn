@@ -59,7 +59,7 @@ static void bottom() {
 	armToAngle(ARM_BOTTOM);
 }
 
-void setupArmControls() {
+void setupArm() {
     Controller1.ButtonL1.pressed(manualUp);
     Controller1.ButtonL1.released(stopArm);
     Controller1.ButtonL2.pressed(manualDown);
@@ -72,18 +72,9 @@ void setupArmControls() {
 }
 
 void updateArm() {
-	static bool wasManual = false;
-	bool l1 = Controller1.ButtonL1.pressing();
-	bool l2 = Controller1.ButtonL2.pressing();
-
-	if (l1 || l2)         motorArm.spin(l1 ? forward : reverse, ARM_SPEED_PCT, percent);
-	else if (wasManual)   motorArm.stop();
-	else if (Controller1.ButtonA.pressing())    armToAngle(ARM_PICKUP);
-	else if (Controller1.ButtonB.pressing())    armToAngle(ARM_BACK);
-	else if (Controller1.ButtonUp.pressing())   armToAngle(ARM_TOP);
-	else if (Controller1.ButtonDown.pressing()) armToAngle(ARM_BOTTOM);
-
-	wasManual = l1 || l2;
+	if (isRunning && isStalling()) {
+		stopArm();
+	}
 }
 
 void printArmPosition() {
