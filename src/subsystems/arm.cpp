@@ -29,7 +29,46 @@ bool isStalling() {
 
 // Move arm to target angle
 void armToAngle(double target, int speed) {
+	resetArmTimer();
 	motorArm.spinToPosition(target, degrees, speed, velocityUnits::pct, false);
+}
+
+static void manualUp() {
+	resetArmTimer();
+	motorArm.spin(forward, ARM_SPEED_PCT, percent);
+}
+
+static void manualDown() {
+	resetArmTimer();
+	motorArm.spin(reverse, ARM_SPEED_PCT, percent);
+}
+
+static void pickup() {
+	armToAngle(ARM_PICKUP);
+}
+
+static void back() {
+	armToAngle(ARM_BACK);
+}
+
+static void top() {
+	armToAngle(ARM_TOP);
+}
+
+static void bottom() {
+	armToAngle(ARM_BOTTOM);
+}
+
+void setupArmControls() {
+    Controller1.ButtonL1.pressed(manualUp);
+    Controller1.ButtonL1.released(stopArm);
+    Controller1.ButtonL2.pressed(manualDown);
+    Controller1.ButtonL2.released(stopArm);
+
+    Controller1.ButtonA.pressed(pickup);
+    Controller1.ButtonB.pressed(back);
+    Controller1.ButtonUp.pressed(top);
+    Controller1.ButtonDown.pressed(bottom);
 }
 
 void updateArm() {
