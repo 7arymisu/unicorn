@@ -11,5 +11,7 @@ const int ARM_SPEED_PCT = 50;
 const int ARM_FAST_PCT  = 75;
 
 void armToAngle(double target, int speed = ARM_FAST_PCT);
+bool isStalling();
+void setupArm();
 void updateArm();
 void printArmPosition();
