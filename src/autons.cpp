@@ -22,21 +22,18 @@ static void drive(directionType dir, double distance) {
 
 static void wiggleFree() {
 	double current = motorArm.position(degrees);
-	bool goingUp = true;
 	timer t;
-
 	Drivetrain.driveFor(reverse, AUTON_BACKOUT_IN, inches,
 		BACKOUT_PCT, velocityUnits::pct, false);
 
 	while (!Drivetrain.isDone() && t.time(msec) < BACKOUT_TIMEOUT_MS) {
-		motorArm.spinToPosition(goingUp ? current + WIGGLE_DEG : current, degrees,
-			WIGGLE_PCT, velocityUnits::pct, false);
-		goingUp = !goingUp;
+		armToAngle(current + WIGGLE_DEG, WIGGLE_PCT);
+		wait(WIGGLE_PERIOD_MS, msec);
+		armToAngle(current, WIGGLE_PCT);
 		wait(WIGGLE_PERIOD_MS, msec);
 	}
 
 	Drivetrain.stop();
-	motorArm.stop();
 	Drivetrain.setDriveVelocity(AUTON_DRIVE_PCT, percent);
 }
 
