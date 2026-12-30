@@ -9,6 +9,8 @@ static const double AUTON_FIRST_LEG_IN  = 55.0;
 static const double AUTON_SECOND_LEG_IN = 33.0;
 static const double AUTON_BACKOUT_IN    = 12.0;
 
+static const int    ARM_TIMEOUT_MS    = 1000;
+
 // Wiggle tuning
 static const int    REVERSE_PCT       = 35;
 static const double WIGGLE_DEG        = 40;
@@ -39,9 +41,15 @@ static void wiggleFree() {
 
 // Score routine
 static void score() {
-	armToAngle(ARM_BOTTOM);
-	wait(800, msec);
-	wiggleFree();
+    armToAngle(ARM_BOTTOM);
+
+	timer t;
+    if (t.time(msec) > ARM_TIMEOUT_MS) {
+            motorArm.stop();
+            return;
+        }
+
+    wiggleFree();
 }
 
 // Straight to the peg
