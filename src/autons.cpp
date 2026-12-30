@@ -41,7 +41,7 @@ static void wiggleFree() {
 }
 
 // Score routine
-static void placeAndBackOut() {
+static void score() {
 	armToAngle(ARM_BOTTOM);
 	wait(500, msec);
 	wiggleFree();
@@ -53,7 +53,7 @@ void autonStraight() {
 	wait(250, msec);
 	drive(forward, AUTON_DRIVE_IN);
 	wait(500, msec);
-	placeAndBackOut();
+	score();
 }
 
 // Drive, turn, drive to the peg
@@ -66,5 +66,5 @@ void autonWithTurn(turnType direction) {
 	wait(500, msec);
 	drive(forward, AUTON_SECOND_LEG_IN);
 	wait(500, msec);
-	placeAndBackOut();
+	score();
 }
