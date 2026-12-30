@@ -3,6 +3,19 @@
 
 using namespace vex;
 
+static const int ARM_TIMEOUT_MS         = 1000;
+static const int ARM_STALL_GRACE_MS     = 500;
+static const int ARM_STALL_VELOCITY     = 3;
+
+static timer armTimer;
+
+bool isStalling() {
+    bool stuck = armTimer.time(msec) > ARM_STALL_GRACE_MS &&
+        fabs(motorArm.velocity(percent)) < ARM_STALL_VELOCITY;
+
+    return stuck || armTimer.time(msec) > ARM_TIMEOUT_MS;
+}
+
 // Move arm to target angle
 void armToAngle(double target, int speed) {
 	motorArm.spinToPosition(target, degrees, speed, velocityUnits::pct, false);
