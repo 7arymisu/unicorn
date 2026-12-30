@@ -10,7 +10,7 @@ static const double AUTON_SECOND_LEG_IN = 33.0;
 static const double AUTON_BACKOUT_IN    = 12.0;
 
 // Wiggle tuning
-static const int    BACKOUT_PCT       = 15;
+static const int    BACKOUT_PCT       = 35;
 static const double WIGGLE_DEG        = 40;
 static const int    WIGGLE_PCT        = 40;
 static const int    WIGGLE_PERIOD_MS  = 200;
