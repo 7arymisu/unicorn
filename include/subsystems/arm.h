@@ -14,4 +14,4 @@ void armToAngle(double target, int speed = ARM_FAST_PCT);
 bool isStalling();
 void setupArm();
 void updateArm();
-void printArmPosition();
+void displayArmPosition();

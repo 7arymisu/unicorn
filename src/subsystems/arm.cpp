@@ -77,7 +77,7 @@ void updateArm() {
 	}
 }
 
-void printArmPosition() {
-	Brain.Screen.setCursor(1, 1);
-	Brain.Screen.print("Arm: %.0f      ", motorArm.position(degrees));
+void displayArmPosition() {
+	Controller1.Screen.setCursor(1, 1);
+	Controller1.Screen.print("Arm: %.0f      ", motorArm.position(degrees));
 }
