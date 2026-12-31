@@ -15,3 +15,4 @@ bool isStalling();
 void setupArm();
 void updateArm();
 void displayArmPosition();
+void displayArmStatus();

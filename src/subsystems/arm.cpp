@@ -81,3 +81,8 @@ void displayArmPosition() {
 	Controller1.Screen.setCursor(1, 1);
 	Controller1.Screen.print("Arm: %.0f      ", motorArm.position(degrees));
 }
+
+void displayArmStatus() {
+	Controller1.Screen.setCursor(2, 1);
+	Controller1.Screen.print("Stalling?: %s      ", isStalling() ? "YES" : "NO");
+}

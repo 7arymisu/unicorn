@@ -51,6 +51,7 @@ int main() {
 	// Prevent main from exiting
 	while (true) {
 		displayArmPosition();
+		displayArmStatus();
 		wait(20, msec);
 	}
 }
