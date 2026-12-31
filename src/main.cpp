@@ -34,6 +34,7 @@ void usercontrol() {
 	Brain.Screen.clearScreen();
 	while (true) {
 		updateDrive();
+		setupArm();
 		updateArm();
 		wait(20, msec);
 	}
