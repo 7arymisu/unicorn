@@ -54,7 +54,7 @@ void chooseAuton() {
 			}
 		}
 
-		printArmPosition();
+		displayArmPosition();
 		wait(20, msec);
 	}
 }
