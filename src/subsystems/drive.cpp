@@ -15,17 +15,21 @@ static int clampPct(int v) {
 }
 
 static int slew(int current, int target) {
-	bool speedingUp = abs(target) > abs(current) && current * target >= 0;
-	int step = speedingUp ? ACCEL_STEP : DECEL_STEP;
+	bool isAccelerating = abs(target) > abs(current) && current * target >= 0;
+	int step = isAccelerating ? ACCEL_STEP : DECEL_STEP;
 
 	if (target > current + step) return current + step;
 	if (target < current - step) return current - step;
 	return target;
 }
 
+// Slew rate
 static void setSide(motor &side, int speed) {
-	if (speed == 0) side.stop();
-	else            side.spin(forward, speed, percent);
+	if (speed == 0) {
+		side.stop();
+	} else {
+		side.spin(forward, speed, percent);
+	}
 }
 
 // Arcade drive
