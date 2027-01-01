@@ -71,6 +71,7 @@ void setupArm() {
     Controller1.ButtonDown.pressed(bottom);
 }
 
+// Stop arm if stalling
 void updateArm() {
 	if (isRunning && isStalling()) {
 		stopArm();

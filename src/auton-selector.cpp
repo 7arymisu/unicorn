@@ -6,27 +6,27 @@ using namespace vex;
 
 static const int NUM_AUTONS = 4;
 static const char* autonNames[NUM_AUTONS] = {"Red 1", "Red 2", "Blue 1", "Blue 2"};
-static volatile int selectedAuton = 0;
+static volatile int auton = 0;
 
-int getSelectedAuton() {
-	return selectedAuton;
+int getAuton() {
+	return auton;
 }
 
-static void printSelectedAuton() {
+static void displayAuton() {
 	Brain.Screen.setCursor(2, 1);
-	Brain.Screen.print("Auton: %s      ", autonNames[selectedAuton]);
+	Brain.Screen.print("Auton: %s      ", autonNames[auton]);
 
 	Controller1.Screen.clearScreen();
 	wait(50, msec);
 	Controller1.Screen.setCursor(1, 1);
-	Controller1.Screen.print("Auton: %s", autonNames[selectedAuton]);
+	Controller1.Screen.print("Auton: %s", autonNames[auton]);
 }
 
 // Left/Right to choose, hold X to lock it in
-void chooseAuton() {
+void autonSelector() {
 	bool wasLeft = false;
 	bool wasRight = false;
-	printSelectedAuton();
+	displayAuton();
 
 	while (true) {
 		bool left  = Controller1.ButtonLeft.pressing();
@@ -34,12 +34,12 @@ void chooseAuton() {
 
 		// Only react to new presses
 		if (left && !wasLeft) {
-			selectedAuton = (selectedAuton - 1 + NUM_AUTONS) % NUM_AUTONS;
-			printSelectedAuton();
+			auton = (auton - 1 + NUM_AUTONS) % NUM_AUTONS;
+			displayAuton();
 		}
 		if (right && !wasRight) {
-			selectedAuton = (selectedAuton + 1) % NUM_AUTONS;
-			printSelectedAuton();
+			auton = (auton + 1) % NUM_AUTONS;
+			displayAuton();
 		}
 		wasLeft = left;
 		wasRight = right;

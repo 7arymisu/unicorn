@@ -1,4 +1,4 @@
 #pragma once
 
-void chooseAuton();
-int getSelectedAuton();
+void autonSelector();
+int getAuton();

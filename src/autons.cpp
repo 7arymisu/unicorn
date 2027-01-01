@@ -20,7 +20,7 @@ static void drive(directionType dir, double distance) {
 	Drivetrain.driveFor(dir, distance, inches);
 }
 
-static void wiggleFree() {
+static void wiggle() {
 	double current = motorArm.position(degrees);
 	timer t;
 	Drivetrain.driveFor(reverse, AUTON_BACKOUT_IN, inches,
@@ -49,7 +49,7 @@ static void score() {
 		wait(10, msec);
 	}
 
-    wiggleFree();
+    wiggle();
 }
 
 // Straight to the peg

@@ -14,6 +14,7 @@ static int clampPct(int v) {
 	return v;
 }
 
+// Slew rate limiter
 static int slew(int current, int target) {
 	bool isAccelerating = abs(target) > abs(current) && current * target >= 0;
 	int step = isAccelerating ? ACCEL_STEP : DECEL_STEP;
@@ -23,7 +24,7 @@ static int slew(int current, int target) {
 	return target;
 }
 
-// Slew rate
+// Set motor speed
 static void setSide(motor &side, int speed) {
 	if (speed == 0) {
 		side.stop();
@@ -34,8 +35,8 @@ static void setSide(motor &side, int speed) {
 
 // Arcade drive
 void updateDrive() {
-	static int leftOut = 0;
-	static int rightOut = 0;
+	static int outputLeft = 0;
+	static int outputRight = 0;
 
 	int fwd   = Controller1.Axis3.position();
 	int turn  = Controller1.Axis1.position();
@@ -47,9 +48,9 @@ void updateDrive() {
 		right = 0;
 	}
 
-	leftOut  = slew(leftOut, left);
-	rightOut = slew(rightOut, right);
+	outputLeft  = slew(outputLeft, left);
+	outputRight = slew(outputRight, right);
 
-	setSide(LeftDriveSmart, leftOut);
-	setSide(RightDriveSmart, rightOut);
+	setSide(LeftDriveSmart, outputLeft);
+	setSide(RightDriveSmart, outputRight);
 }

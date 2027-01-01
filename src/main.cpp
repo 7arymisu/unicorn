@@ -15,14 +15,14 @@ using namespace vex;
 competition Competition;
 
 void pre_auton() {
-	chooseAuton();
+	autonSelector();
 }
 
 void autonomous() {
 	Brain.Screen.clearScreen();
 	Brain.Screen.print("autonomous code");
 
-	switch (getSelectedAuton()) {
+	switch (getAuton()) {
 		case 0: autonStraight();      break;  // Red 1
 		case 1: autonWithTurn(left);  break;  // Red 2
 		case 2: autonStraight();      break;  // Blue 1
